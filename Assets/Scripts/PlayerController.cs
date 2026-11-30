@@ -243,6 +243,7 @@ public class PlayerController : MonoBehaviour
     {
         if (other.gameObject.tag == "Mate" && Keyboard.current.spaceKey.wasPressedThisFrame && GetComponent<Grab>().grabBall /*&& RandomEffect.numBall == 2*/)
         {
+            print("ASSASA");
             animator.SetTrigger("Mate");
             
             StartCoroutine(das());
