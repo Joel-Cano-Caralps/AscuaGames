@@ -6,6 +6,7 @@ using NaughtyAttributes;
 
 public class RandomEffect : MonoBehaviour
 {
+    public static int numBall;
     [SerializeField] float spinMaxVal = 10f;
     [SerializeField] float spinLockVal = 1f;
     [FormerlySerializedAs("duracion")]
@@ -120,8 +121,8 @@ public class RandomEffect : MonoBehaviour
 
         activeEffect = Instantiate(currentBallMod, transform.position, Quaternion.identity);
 
-        int n = activeEffect.GetComponent<CustomGravity>().positionScore;
-        activeEffect.GetComponentInChildren<MeshRenderer>().material = Outlines[n];
+        numBall = activeEffect.GetComponent<CustomGravity>().positionScore;
+        activeEffect.GetComponentInChildren<MeshRenderer>().material = Outlines[numBall];
 
         for (int i = 0; i < scorer.Length; i++)
         {

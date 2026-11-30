@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     [SerializeField] private ParticleSystem movementParticles;
     [SerializeField] private GameObject stunBirds;
+    [SerializeField] private GameController gameController;
     InputAction moveAction;
     InputAction sprintAction;
     Rigidbody rb;
@@ -236,5 +237,23 @@ public class PlayerController : MonoBehaviour
             stunBirds.SetActive(false);
         }
 
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.tag == "Mate" && Keyboard.current.spaceKey.wasPressedThisFrame && GetComponent<Grab>().grabBall /*&& RandomEffect.numBall == 2*/)
+        {
+            animator.SetTrigger("Mate");
+            
+            StartCoroutine(das());
+        }
+    }
+
+    IEnumerator das()
+    {
+        yield return new WaitForSeconds(0.4f);
+        Time.timeScale = 0.5f;
+        yield return new WaitForSeconds(2f);
+        Time.timeScale = 1;
     }
 }

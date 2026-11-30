@@ -869,6 +869,7 @@ GameObject:
   - component: {fileID: 217222539}
   - component: {fileID: 217222540}
   - component: {fileID: 217222541}
+  - component: {fileID: 217222542}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -948,6 +949,7 @@ MonoBehaviour:
     m_Bits: 64
   movementParticles: {fileID: 224723742}
   stunBirds: {fileID: 143111930}
+  jumpForce: 15
 --- !u!136 &217222539
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1091,6 +1093,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &217222542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217222534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 666cd2c38baa43241b2ac8b6d17c2860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mate
 --- !u!1 &224723739
 GameObject:
   m_ObjectHideFlags: 0
@@ -9835,6 +9849,59 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: af6f61e8fbba4fd4b851f74649bb862a, type: 3}
   m_PrefabInstance: {fileID: 1263606360}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1310449205
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1310449207}
+  - component: {fileID: 1310449206}
+  m_Layer: 0
+  m_Name: MateTriger
+  m_TagString: Mate
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1310449206
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310449205}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1310449207
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310449205}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.7946887, y: 0.6, z: 0.28}
+  m_LocalScale: {x: 2.3106, y: 1, z: 3.4398}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1381850310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13949,8 +14016,6 @@ MonoBehaviour:
   leaderboardUI: {fileID: 5762943259965546131}
   gameController: {fileID: 1591807326}
   ButtonsRestart_Main: {fileID: 5301718153905201290}
-  playerName: 
-  plName: {fileID: 0}
   inRank: 0
 --- !u!222 &5236785562415860616
 CanvasRenderer:
@@ -14490,3 +14555,4 @@ SceneRoots:
   - {fileID: 8903810673847956746}
   - {fileID: 546413299}
   - {fileID: 1028426826}
+  - {fileID: 1310449207}

@@ -24,6 +24,7 @@ public class Grab : MonoBehaviour
     private GameObject currentGrabGO;
     private Rigidbody heldRb;
     [SerializeField] Volume volume;
+    public bool grabBall;
 
 
 
@@ -56,13 +57,21 @@ public class Grab : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.layer == interactableLayer)
+        {
             currentGrabGO = other.gameObject;
+            grabBall = true;
+        }
+            
     }
 
     void OnTriggerExit(Collider other)
     {
         if (other.gameObject.layer == interactableLayer)
+        {
+            grabBall = false;
             currentGrabGO = null;
+        }
+            
     }
 
     void Update()
@@ -70,7 +79,7 @@ public class Grab : MonoBehaviour
         if (heldRb != null)
         {
             if (releasing) return;
-            //CLICK IZQ O CONTROL
+            //CLICK IZQ
             if (grabAction.WasPressedThisFrame())
             {
                 StartCoroutine(Release(throwAngleAmount, throwForce, 0.6f));
@@ -79,7 +88,7 @@ public class Grab : MonoBehaviour
                 GetComponent<PlayerController>().SetInputAction(inputActions);
 
             }
-            //CLICK DER O ESPACIO
+            //CLICK DER
             else if (shootAction.WasPressedThisFrame())
             {
                 StartCoroutine(Release(shootAngleAMount, shootForce, 0.6f));

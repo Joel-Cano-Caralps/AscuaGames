@@ -45,6 +45,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Jump",
+                    "type": "Button",
+                    "id": "6883044b-ff3e-4198-81e1-0d53801908a2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -116,17 +126,6 @@
                 },
                 {
                     "name": "",
-                    "id": "284275a0-3c9c-4be3-86e4-da26fc884ff5",
-                    "path": "<Keyboard>/e",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Throw",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "6c99948c-7b5f-4401-a1c2-293aed87a394",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
@@ -138,8 +137,8 @@
                 },
                 {
                     "name": "",
-                    "id": "21f8b994-494f-4dea-b0e5-943bacb6c7fb",
-                    "path": "<Keyboard>/space",
+                    "id": "b6ce1b87-0a34-48f4-b99f-891746f79dd9",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -149,12 +148,12 @@
                 },
                 {
                     "name": "",
-                    "id": "b6ce1b87-0a34-48f4-b99f-891746f79dd9",
-                    "path": "<Mouse>/rightButton",
+                    "id": "11c32028-c509-4eb5-ad8f-7cfb8e743ee9",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Shoot",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
