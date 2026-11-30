@@ -3,8 +3,9 @@ using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.Serialization;
 using NaughtyAttributes;
+using Unity.Netcode;
 
-public class RandomEffect : MonoBehaviour
+public class RandomEffect : NetworkBehaviour
 {
     [SerializeField] float spinMaxVal = 10f;
     [SerializeField] float spinLockVal = 1f;
@@ -14,40 +15,55 @@ public class RandomEffect : MonoBehaviour
     [SerializeField] private Image modImage;
     [SerializeField] Modifiers[] modifiers;
     private GameObject currentBallMod;
-    [SerializeField] Scorer [] scorer;
-    [SerializeField] Material [] Outlines;
+    [SerializeField] Scorer[] scorer;
+    [SerializeField] Material[] Outlines;
     [SerializeField] Timer timer;
-    
+
     [HorizontalLine]
-    [Header ("AUDIO")]
+    [Header("AUDIO")]
     private AudioSource audioSource;
+
+    // Índice del modificador elegido por el servidor; todos lo leen
+    private readonly NetworkVariable<int> syncedModifierIndex = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
     float currentSpinVal = 0f;
     int currentModifierIndex = 0;
     GameObject activeEffect;
     bool isSpinning = false;
+    Coroutine rouletteRoutine;
+    Coroutine aliveRoutine;
 
-    void Awake()
+    public override void OnNetworkSpawn()
     {
-        //audioSource = GetComponent<AudioSource>();
+        if (IsServer)
+        {
+            StartModRoulette();
+        }
     }
-    void Start()
+
+    public override void OnNetworkDespawn()
     {
-        //audioSource.Play();
-        StartModRoulette();
+        StopAllLocalCoroutines();
+        isSpinning = false;
     }
 
     private void Update()
     {
-        if(timer.GetTimerStop())
+        if (!IsServer) return;
+
+        if (timer != null && timer.GetTimerStop() && activeEffect != null)
         {
-            Destroy(activeEffect);
+            DespawnActiveEffect();
         }
     }
 
-
     public void StartModRoulette()
     {
+        if (!IsServer) return;
         if (isSpinning) return;
 
         if (modifiers == null || modifiers.Length == 0)
@@ -55,11 +71,6 @@ public class RandomEffect : MonoBehaviour
             Debug.LogWarning("RandomEffect: no modifiers assigned.", this);
             return;
         }
-
-        //CLEAR IN GAME MODS
-        if (activeEffect != null) Destroy(activeEffect);
-        activeEffect = null;
-        currentBallMod = null;
 
         for (int i = 0; i < modifiers.Length; i++)
         {
@@ -70,15 +81,45 @@ public class RandomEffect : MonoBehaviour
             }
         }
 
-        StartCoroutine(SlowDownRoulette());
+        // Limpiar efecto anterior en red
+        DespawnActiveEffect();
+        currentBallMod = null;
+
+        // El servidor decide el resultado final para que todos aterricen en el mismo
+        int targetIndex = Random.Range(0, modifiers.Length);
+        syncedModifierIndex.Value = targetIndex;
+
+        StartRouletteClientRpc(targetIndex);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    void StartRouletteClientRpc(int targetIndex)
+    {
+        if (rouletteRoutine != null) StopCoroutine(rouletteRoutine);
+        rouletteRoutine = StartCoroutine(SlowDownRoulette(targetIndex));
     }
 
     void OnDisable()
     {
+        StopAllLocalCoroutines();
         isSpinning = false;
     }
 
-    IEnumerator SlowDownRoulette()
+    void StopAllLocalCoroutines()
+    {
+        if (rouletteRoutine != null)
+        {
+            StopCoroutine(rouletteRoutine);
+            rouletteRoutine = null;
+        }
+        if (aliveRoutine != null)
+        {
+            StopCoroutine(aliveRoutine);
+            aliveRoutine = null;
+        }
+    }
+
+    IEnumerator SlowDownRoulette(int targetIndex)
     {
         isSpinning = true;
 
@@ -93,7 +134,6 @@ public class RandomEffect : MonoBehaviour
             elapsedTime += Time.deltaTime;
 
             float t = Mathf.Clamp01(elapsedTime / duration);
-
             currentSpinVal = spinLockVal + (spinMaxVal - spinLockVal) * Mathf.Pow(1f - t, 3f);
 
             slotProgress += currentSpinVal * Time.deltaTime;
@@ -102,52 +142,117 @@ public class RandomEffect : MonoBehaviour
                 slotProgress -= 1f;
                 currentModifierIndex = (currentModifierIndex + 1) % modifiers.Length;
             }
-            modImage.sprite = modifiers[currentModifierIndex].GetSprite();
 
-            
+            if (modImage != null)
+                modImage.sprite = modifiers[currentModifierIndex].GetSprite();
+
             yield return null;
         }
 
+        // Forzar que todos terminen exactamente en el índice decidido por el servidor
+        currentModifierIndex = targetIndex;
+        if (modImage != null)
+            modImage.sprite = modifiers[currentModifierIndex].GetSprite();
+
         currentSpinVal = spinLockVal;
         isSpinning = false;
-        currentBallMod = modifiers[currentModifierIndex].GetPrefab();
-        ApplyModifier();
+
+        if (IsServer)
+        {
+            currentBallMod = modifiers[currentModifierIndex].GetPrefab();
+            ApplyModifier();
+        }
+
+        rouletteRoutine = null;
     }
 
     void ApplyModifier()
     {
-        if (activeEffect != null) Destroy(activeEffect);
+        if (!IsServer) return;
+
+        DespawnActiveEffect();
+
+        if (currentBallMod == null) return;
 
         activeEffect = Instantiate(currentBallMod, transform.position, Quaternion.identity);
 
-        int n = activeEffect.GetComponent<CustomGravity>().positionScore;
-        activeEffect.GetComponentInChildren<MeshRenderer>().material = Outlines[n];
-
-        for (int i = 0; i < scorer.Length; i++)
+        NetworkObject netObj = activeEffect.GetComponent<NetworkObject>();
+        if (netObj != null)
         {
-            scorer[i].setBall(activeEffect);
-            scorer[i].desactivateCol();
+            netObj.Spawn();
         }
-        StartCoroutine(CheckIfAlive(activeEffect));
+        else
+        {
+            Debug.LogWarning($"RandomEffect: el prefab '{currentBallMod.name}' necesita un componente NetworkObject para sincronizarse en red.", activeEffect);
+        }
+
+        ApplyVisualsAndScorers(activeEffect);
+
+        if (aliveRoutine != null) StopCoroutine(aliveRoutine);
+        aliveRoutine = StartCoroutine(CheckIfAlive(activeEffect));
+    }
+
+    void ApplyVisualsAndScorers(GameObject target)
+    {
+        if (target == null) return;
+
+        var customGravity = target.GetComponent<CustomGravity>();
+        if (customGravity != null && Outlines != null && Outlines.Length > 0)
+        {
+            int n = Mathf.Clamp(customGravity.positionScore, 0, Outlines.Length - 1);
+            var renderer = target.GetComponentInChildren<MeshRenderer>();
+            if (renderer != null)
+                renderer.material = Outlines[n];
+        }
+
+        if (scorer != null)
+        {
+            for (int i = 0; i < scorer.Length; i++)
+            {
+                if (scorer[i] == null) continue;
+                scorer[i].setBall(target);
+                scorer[i].desactivateCol();
+            }
+        }
+    }
+
+    void DespawnActiveEffect()
+    {
+        if (activeEffect == null) return;
+
+        if (IsServer)
+        {
+            NetworkObject netObj = activeEffect.GetComponent<NetworkObject>();
+            if (netObj != null && netObj.IsSpawned)
+                netObj.Despawn(true);
+            else
+                Destroy(activeEffect);
+        }
+
+        activeEffect = null;
     }
 
     static readonly WaitForSeconds aliveCheckDelay = new WaitForSeconds(0.25f);
 
     IEnumerator CheckIfAlive(GameObject target)
     {
-        yield return aliveCheckDelay;
-        if (target != null)
-            yield return StartCoroutine(CheckIfAlive(target)); // still alive, check again
-        else
-            OnEffectDestroyed();
+        while (target != null)
+        {
+            yield return aliveCheckDelay;
+        }
+
+        aliveRoutine = null;
+        OnEffectDestroyed();
     }
 
     void OnEffectDestroyed()
     {
-        if (!timer.GetTimerStop())
+        if (!IsServer) return;
+
+        if (timer != null && !timer.GetTimerStop())
         {
             activeEffect = null;
             StartModRoulette();
-        }        
+        }
     }
 }

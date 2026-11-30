@@ -9,6 +9,7 @@ public class GameController : MonoBehaviour
     private int playerScore = 0;
     [SerializeField] private RandomEffect gameModGenerator;
     [SerializeField] TextMeshProUGUI scoreToBeat; // Score jugador final
+    [SerializeField] TextMeshProUGUI NameScorer; // Nombre Juagador
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private Timer timer;
