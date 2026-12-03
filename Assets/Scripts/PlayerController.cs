@@ -25,7 +25,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     [SerializeField] private ParticleSystem movementParticles;
     [SerializeField] private GameObject stunBirds;
-    [SerializeField] private GameController gameController;
     InputAction moveAction;
     InputAction sprintAction;
     Rigidbody rb;

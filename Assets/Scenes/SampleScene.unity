@@ -949,7 +949,6 @@ MonoBehaviour:
     m_Bits: 64
   movementParticles: {fileID: 224723742}
   stunBirds: {fileID: 143111930}
-  jumpForce: 15
 --- !u!136 &217222539
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -996,6 +995,7 @@ MonoBehaviour:
   pickupCooldown: 3
   grabParticles: {fileID: 678308251}
   volume: {fileID: 832575518}
+  grabBall: 0
 --- !u!82 &217222541
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8494,69 +8494,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b2fa0ec2566c1ce43b89c94aace5a570, type: 3}
   m_PrefabInstance: {fileID: 2072702227}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1028426824
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1028426826}
-  - component: {fileID: 1028426825}
-  m_Layer: 0
-  m_Name: ModGenerator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1028426825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1028426824}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8aa46afcf8ddc394f9017fb3d6425688, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RandomEffect
-  spinMaxVal: 10
-  spinLockVal: 1
-  duration: 3
-  modImage: {fileID: 8120302002690203628}
-  modifiers:
-  - {fileID: 11400000, guid: 57db0f2c318779540a86160e449a75f2, type: 2}
-  - {fileID: 11400000, guid: c77433e9f17dd8e4dac1fad16338e72a, type: 2}
-  - {fileID: 11400000, guid: b0a95f4218334824ea1393d19fe8414e, type: 2}
-  scorer:
-  - {fileID: 1001470167}
-  - {fileID: 1746417787}
-  - {fileID: 2137057135}
-  - {fileID: 2076824377}
-  Outlines:
-  - {fileID: 2100000, guid: 5ec07b8ba20bd1f48849021f2ee26f2a, type: 2}
-  - {fileID: 2100000, guid: 4f29abb930094314690f447e8fcdc7bb, type: 2}
-  - {fileID: 2100000, guid: 0e30c19d59f00f644933d207a5734174, type: 2}
-  - {fileID: 2100000, guid: b82534271d431024b8250d289c6a0b03, type: 2}
-  timer: {fileID: 1591807328}
---- !u!4 &1028426826
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1028426824}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1037881859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9865,7 +9802,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1310449206
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10656,6 +10593,7 @@ GameObject:
   - component: {fileID: 1591807328}
   - component: {fileID: 1591807329}
   - component: {fileID: 1591807330}
+  - component: {fileID: 1591807331}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -10675,7 +10613,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf71d9fafa82b644eac70df497ae8b25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameController
-  gameModGenerator: {fileID: 1028426825}
+  gameModGenerator: {fileID: 0}
   scoreToBeat: {fileID: 986950791}
   scoreText: {fileID: 1305666268451074184}
   playerController: {fileID: 217222538}
@@ -10692,7 +10630,7 @@ Transform:
   m_GameObject: {fileID: 1591807325}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.5, y: 1.82651, z: -0.57494}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10746,6 +10684,37 @@ MonoBehaviour:
   WaitSec2: 10
   PanelTuto: {fileID: 8550963}
   player: {fileID: 217222538}
+--- !u!114 &1591807331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591807325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aa46afcf8ddc394f9017fb3d6425688, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomEffect
+  spinMaxVal: 10
+  spinLockVal: 1
+  duration: 3
+  modImage: {fileID: 8120302002690203628}
+  modifiers:
+  - {fileID: 11400000, guid: 57db0f2c318779540a86160e449a75f2, type: 2}
+  - {fileID: 11400000, guid: c77433e9f17dd8e4dac1fad16338e72a, type: 2}
+  - {fileID: 11400000, guid: b0a95f4218334824ea1393d19fe8414e, type: 2}
+  scorer:
+  - {fileID: 1001470167}
+  - {fileID: 1746417787}
+  - {fileID: 2137057135}
+  - {fileID: 2076824377}
+  Outlines:
+  - {fileID: 2100000, guid: 5ec07b8ba20bd1f48849021f2ee26f2a, type: 2}
+  - {fileID: 2100000, guid: 4f29abb930094314690f447e8fcdc7bb, type: 2}
+  - {fileID: 2100000, guid: 0e30c19d59f00f644933d207a5734174, type: 2}
+  - {fileID: 2100000, guid: b82534271d431024b8250d289c6a0b03, type: 2}
+  timer: {fileID: 1591807328}
 --- !u!1 &1607949809
 GameObject:
   m_ObjectHideFlags: 0
@@ -14554,5 +14523,4 @@ SceneRoots:
   - {fileID: 1591807327}
   - {fileID: 8903810673847956746}
   - {fileID: 546413299}
-  - {fileID: 1028426826}
   - {fileID: 1310449207}

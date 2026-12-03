@@ -6,7 +6,6 @@ public class LeaderboardUI : MonoBehaviour
 {
     [SerializeField] Transform container;
     [SerializeField] GameObject PrefabJugador;
-    [SerializeField] TextMeshProUGUI ScoreASuperar;
     public int lastRank;
 
     void OnEnable()
@@ -29,8 +28,5 @@ public class LeaderboardUI : MonoBehaviour
             texts[1].text = entries[i].name;
             texts[2].text = entries[i].score.ToString();
         }
-
-        lastRank = entries.Count == 0 ? 0 : entries.Last().score;
-        if (ScoreASuperar != null) ScoreASuperar.text = lastRank.ToString();
     }
 }
