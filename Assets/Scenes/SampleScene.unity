@@ -10617,7 +10617,7 @@ MonoBehaviour:
   scoreToBeat: {fileID: 986950791}
   scoreText: {fileID: 1305666268451074184}
   playerController: {fileID: 217222538}
-  timer: {fileID: 1591807328}
+  timer: {fileID: 0}
   Finish: 0
   entradaLeaderboard: {fileID: 5007619817873169768}
   BeforeBall: -1

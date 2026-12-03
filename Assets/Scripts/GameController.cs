@@ -18,12 +18,14 @@ public class GameController : MonoBehaviour
 
     private void Awake()
     {
+        gameModGenerator = GetComponent<RandomEffect>();
+        timer = GetComponent<Timer>();
         ShowScoreToBeat();
     }
     void Start()
     {
         Finish = false;
-        Score();
+        Score();        
     }
 
     private void Update()
