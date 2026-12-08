@@ -25,9 +25,14 @@ public class PlayerName : MonoBehaviour
         {
             if(string.IsNullOrEmpty(PlayerPrefs.GetString("PlayerName")))
             {
-                CogerNombre();                
+                CogerNombre();
             }
-            EnterGame();
+            
+            if(!string.IsNullOrEmpty(PlayerPrefs.GetString("PlayerName")))
+            {
+                EnterGame();
+            }
+            
         }
     }
 
@@ -72,7 +77,6 @@ public class PlayerName : MonoBehaviour
             buttonLogOut.SetActive(true);
         }
         OnStart = true;
-
     }
 
     public void Logout()

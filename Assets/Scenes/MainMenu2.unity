@@ -992,7 +992,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -753.0001, y: 488}
+  m_AnchoredPosition: {x: -723.0001, y: 488}
   m_SizeDelta: {x: 293.1068, y: 68.7693}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &365565717
@@ -3472,7 +3472,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 203, y: -994}
+  m_AnchoredPosition: {x: 303.9, y: -994}
   m_SizeDelta: {x: 342.11084, y: 287.24878}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1350350297
@@ -4872,7 +4872,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288443987
-  m_fontColor: {r: 0.3254902, g: 0.4627451, b: 0.6117647, a: 1}
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5713,7 +5713,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -753, y: 488}
+  m_AnchoredPosition: {x: -723, y: 488}
   m_SizeDelta: {x: 293.1068, y: 68.7693}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2124392543
